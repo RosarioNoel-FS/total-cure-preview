@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hands-on · Total Cure Physical Therapy · Staten Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="inner">
+
+<header>
+  <a class="mark" href="index.html">Total Cure<small>PHYSICAL THERAPY</small></a>
+  <nav class="nav" aria-label="Main">
+    <a href="technology.html">Technology</a><a href="hands-on.html" aria-current="page">Hands-on</a><a href="movement.html">Movement</a><a href="index.html#gym">The gym</a><a href="index.html#visit">Visit</a>
+  </nav>
+  <a class="call" href="tel:+16467504949">Call<span class="num"> (646) 750-4949</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</header>
+
+<main>
+<section class="page-hero light">
+  <div class="hero-rot rot"><img class="on" src="media/svc-manual.jpg" alt="A therapist working on a shoulder and upper back" data-svc="Manual therapy"><img src="media/svc-stretch.jpg" alt="A therapist supporting a straight leg in a hamstring stretch" data-svc="Assisted stretching"><span class="svc">Manual therapy</span></div>
+  <div class="wrap"><div class="inner-wrap">
+    <div class="eyebrow">Hands-on</div>
+    <h1>Care you can feel working.</h1>
+    <p>Skilled hands to loosen what is stiff and calm what is sore, one patient at a time.</p>
+    <nav class="chips" aria-label="On this page"><a href="#manual">Manual therapy</a><a href="#stretch">Assisted stretching</a></nav>
+  </div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <article class="tx rv" id="manual">
+      <img class="clip" loading="lazy" decoding="async" src="media/svc-manual.jpg" alt="A therapist working on a shoulder and upper back">
+      <div>
+        <div class="eyebrow">Manual therapy</div>
+        <h2>Loosen what is stuck.</h2>
+        <p class="lead">Your therapist uses hands-on techniques on joints and soft tissue to ease stiffness, reduce pain and get things moving the way they should. It is often the first step before strengthening. <span class="ph">Draft copy, needs his OK</span></p>
+        <div class="expect"><span>Neck, back, shoulder, hip and knee</span><span>Gentle, always within your comfort</span><span>Paired with exercises to make it last</span></div>
+        <p class="ai-note">Photo is an illustration, not a patient.</p>
+      </div>
+    </article>
+    <article class="tx flip rv" id="stretch">
+      <div class="play" id="rom">
+        <div class="raise" role="img" aria-label="A figure lying on a treatment table. Drag the leg up to see the angle of the stretch.">
+          <img src="media/fig-lying.jpg" alt=""><img class="leg" src="media/fig-leg.jpg" alt="">
+          <span class="deg"><b id="rom-n">0</b>°</span>
+        </div>
+        <div class="row"><small>Leg raise</small><input id="rom-r" type="range" min="0" max="90" value="35" aria-label="Leg raise angle in degrees"></div>
+        <p id="rom-t" style="font-weight:700;margin-top:12px;min-height:3em"></p>
+        <p class="ai-note" style="color:#a9b6cb">Drag the leg or the slider. Illustration only. <span class="ph">Angle ranges are a draft, need his OK</span></p>
+      </div>
+      <div>
+        <div class="eyebrow">Assisted stretching</div>
+        <h2>Get your range back.</h2>
+        <p class="lead">Some stretches are hard to do well on your own. Your therapist guides the limb, holds the position and shows you how to keep the gains at home. <span class="ph">Draft copy, needs his OK</span></p>
+        <div class="expect"><span>Tight hamstrings, hips and calves</span><span>Before or after exercise</span><span>You leave with stretches to do at home</span></div>
+        <p class="ai-note">Photo is an illustration, not a patient.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--sky)">
+  <div class="wrap">
+    <div class="eyebrow rv">More of what we do</div>
+    <div class="more rv" style="--d:1"><a href="technology.html">Technology<span>Modern tools for stubborn pain.</span></a><a href="movement.html">Movement<span>Stronger and steadier.</span></a></div>
+  </div>
+</section>
+
+<section class="sec" id="cta">
+  <div class="wrap cta-split">
+    <div>
+      <p class="cta-who rv"><img class="cta-face" src="media/dr-mo.jpg" alt="" loading="lazy" decoding="async"><span>New patients welcome</span></p>
+      <h2 class="rv" style="--d:1">Ready when<br>you are.</h2>
+    </div>
+    <div class="cta-side rv" style="--d:2">
+      <p class="lead">Call the office and we'll find a time that works for you.</p>
+      <div class="btns">
+        <a class="btn solid" href="tel:+16467504949">Call (646) 750-4949</a>
+        <a class="btn ghost" href="index.html#visit">Hours and directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© Total Cure Physical Therapy · 1855 Richmond Ave #103, Staten Island, NY 10314</span>
+  <a href="tel:+16467504949">(646) 750-4949</a>
+</footer>
+</main>
+
+<script src="site.js"></script>
+<script>
+// straight-leg raise: the leg photo turns about the hip as you drag it or move the slider
+(() => {
+  const box = document.getElementById('rom'), pad = box.querySelector('.raise'), leg = pad.querySelector('.leg');
+  const r = document.getElementById('rom-r'), n = document.getElementById('rom-n'), t = document.getElementById('rom-t');
+  const HIP = [0.521, 0.791];   // hip joint, as a fraction of the picture's width and height
+  const stages = [[0, 'Tight: the stretch bites early.'], [50, 'Getting there: this is where assisted stretching does its work.'], [70, 'Healthy range: most people reach 70 to 90 degrees.']];
+  function set(v) {
+    v = Math.round(Math.min(90, Math.max(0, v)));
+    r.value = v; n.textContent = v; leg.style.transform = 'rotate(' + -v + 'deg)';
+    t.textContent = stages.filter(([at]) => v >= at).pop()[1];
+  }
+  r.addEventListener('input', () => set(+r.value));
+  const drag = e => { const b = pad.getBoundingClientRect();
+    set(Math.atan2(b.top + b.height * HIP[1] - e.clientY, e.clientX - (b.left + b.width * HIP[0])) * 180 / Math.PI); };
+  pad.addEventListener('pointerdown', e => { pad.setPointerCapture(e.pointerId); drag(e); });
+  pad.addEventListener('pointermove', e => { if (pad.hasPointerCapture(e.pointerId)) drag(e); });
+  set(120); console.assert(n.textContent === '90' && t.textContent === stages[2][1], 'leg raise clamps at 90');
+  set(+r.getAttribute('value'));
+})();
+</script>
+</body>
+</html>
